@@ -1,0 +1,19 @@
+<h1>{{product.title}}</h1>
+
+<p>Precio: ${{product.price}}</p>
+<p>Categoría: {{product.category}}</p>
+<p>Stock: {{product.stock}}</p>
+
+{{#if product.thumbnail}}
+  <img src="{{product.thumbnail}}" alt="{{product.title}}" width="250">
+{{/if}}
+
+{{#if cartId}}
+  <form action="/products/{{product._id}}/cart/{{cartId}}" method="POST">
+    <button type="submit">Agregar al carrito</button>
+  </form>
+{{/if}}
+
+<p>
+  <a href="/products?cartId={{cartId}}">Volver a productos</a>
+</p>

@@ -1,0 +1,46 @@
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+  const socket = io();
+
+  socket.on("productsUpdated", () => {
+    window.location.reload();
+  });
+</script>
+
+<h1>Lista de productos</h1>
+
+<ul>
+  {{#each products}}
+    <li>
+      <h3>{{title}}</h3>
+      <p>Precio: ${{price}}</p>
+
+      <a href="/products/{{_id}}?cartId={{../cartId}}">Ver detalle</a>
+
+      {{#if ../cartId}}
+        <form action="/products/{{_id}}/cart/{{../cartId}}" method="POST">
+          <button type="submit">Agregar al carrito</button>
+        </form>
+      {{/if}}
+    </li>
+  {{else}}
+    <li>No hay productos disponibles.</li>
+  {{/each}}
+</ul>
+
+<nav>
+  {{#if hasPrevPage}}
+    <a href="/products?page={{prevPage}}&limit={{limit}}&cartId={{cartId}}">
+      Anterior
+    </a>
+  {{/if}}
+
+  <span>Página {{page}} de {{totalPages}}</span>
+
+  {{#if hasNextPage}}
+    <a href="/products?page={{nextPage}}&limit={{limit}}&cartId={{cartId}}">
+      Siguiente
+    </a>
+  {{/if}}
+</nav>

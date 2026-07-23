@@ -1,0 +1,15 @@
+<h1>Carrito de compras</h1>
+
+{{#each cart.products}}
+  <article>
+    <h3>{{product.title}}</h3>
+    <p>Precio unitario: ${{product.price}}</p>
+    <p>Cantidad: {{quantity}}</p>
+    <p>Subtotal: ${{product.price}}</p>
+  </article>
+  <hr>
+{{else}}
+  <p>El carrito está vacío.</p>
+{{/each}}
+
+<a href="/products?cartId={{cart._id}}">Seguir comprando</a>
