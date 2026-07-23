@@ -12,7 +12,7 @@ const router = Router();
 // Creamos una ruta para crear un nuevo carrito de compras
 router.post("/", async (req, res) => {
     try {
-        const cart = await cartsDAO.createCart();
+        const cart = await cartsDAO.createCart(req.body.products);
         res.status(201).json({status: "success",payload: cart});
     } catch (error) {
         res.status(500).json({status: "error",message: error.message});

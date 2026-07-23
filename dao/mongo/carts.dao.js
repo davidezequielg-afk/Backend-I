@@ -5,9 +5,9 @@ import Cart from "../../models/Carts.model.js";
 
 class CartsDAO {
     //para crear un nuevo carrito de compras
-    async createCart() {
-        return Cart.create({ products: [] });
-    }
+    async createCart(products = []) {
+    return Cart.create({ products });
+}
     //para mirar un carrito de compras por su ID
     async getCart(id) {
         return Cart.findById(id).populate("products.product");

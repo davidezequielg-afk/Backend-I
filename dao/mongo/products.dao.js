@@ -7,13 +7,15 @@ class ProductsDAO {
     return Product.find(filter)
       .sort(options.sort || {})
       .skip(options.skip || 0)
-      .limit(options.limit || 10);
+      .limit(options.limit || 10)
+      .lean();
   }
   async countProducts(filter = {}) {
     return Product.countDocuments(filter);
   }
   async getProductById(id) {
-    return Product.findById(id);
+    return Product.findById(id)
+      .lean();
   }
   async createProduct(productData) {
     return Product.create(productData);

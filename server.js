@@ -14,6 +14,7 @@ import { Server } from 'socket.io';
 const app = express();
 const PORT = 8080;
 
+
 const httpServer = createServer(app);
 const io = new Server(httpServer);
 app.set("io", io);
@@ -24,6 +25,8 @@ io.on("connection", (socket) => {
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use("/api/products", productsRouter);
+app.use("/api/carts", cartsRouter);
 
 app.get('/', (req, res) => {
   res.send('Servidor se ha puesto en linea correctamente');
